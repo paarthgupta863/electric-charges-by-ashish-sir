@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electric Charges and Fields</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .topic-card {
+            transition: all 0.3s ease;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .charge-particle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            position: absolute;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .positive-charge {
+            background: radial-gradient(circle, #ff6b6b, #ff4757);
+        }
+        
+        .negative-charge {
+            background: radial-gradient(circle, #4ecdc4, #45b7d1);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="main-wrapper" class="h-full w-full overflow-auto"><!-- Animated Background Charges -->
+   <div style="position: fixed; top: 10%; left: 5%; z-index: 0;" class="charge-particle positive-charge"></div>
+   <div style="position: fixed; top: 20%; right: 10%; z-index: 0; animation-delay: 1s;" class="charge-particle negative-charge"></div>
+   <div style="position: fixed; bottom: 15%; left: 15%; z-index: 0; animation-delay: 2s;" class="charge-particle positive-charge"></div>
+   <div style="position: fixed; bottom: 25%; right: 8%; z-index: 0; animation-delay: 1.5s;" class="charge-particle negative-charge"></div>
+   <div style="min-height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative;"><!-- Header Section -->
+    <div style="padding: 60px 20px; text-align: center; position: relative; z-index: 1;">
+     <h1 id="main-title" style="font-size: 48px; font-weight: 800; color: #ffffff; margin-bottom: 10px; text-shadow: 3px 3px 6px rgba(0,0,0,0.3);" class="pulse-animation">ELECTRIC CHARGES AND FIELDS</h1>
+     <p id="teacher-name" style="font-size: 28px; color: #ffd700; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">BY ASHISH SIR</p>
+    </div><!-- Main Content -->
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px 60px 20px; position: relative; z-index: 1;"><!-- Topic 1: Introduction to Electric Charge -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">1. Introduction to Electric Charge</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Definition &amp; Key Concepts:</h3>
+       <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #667eea;">⚡ Definition:</strong> Electric charge is a fundamental, intrinsic property of matter that causes it to experience a force when placed in an electromagnetic field. It is the property responsible for all electrical phenomena.</p>
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #667eea;">📏 SI Unit:</strong> Coulomb (C)<br><span style="margin-left: 20px;">Definition: 1 Coulomb = Charge flowing when 1 ampere current flows for 1 second</span><br><span style="margin-left: 20px; font-style: italic;">1 C = 1 A × 1 s</span></p>
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #667eea;">🔬 Elementary Charge:</strong><br><span style="margin-left: 20px;">e = 1.6 × 10<sup>-19</sup> C</span><br><span style="margin-left: 20px;">Charge of proton = +e</span><br><span style="margin-left: 20px;">Charge of electron = -e</span></p>
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">⚖️ Properties of Charge:</strong></p>
+        <div style="margin-left: 20px; background: rgba(255,255,255,0.7); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-bottom: 8px;"><strong>1. Quantization:</strong> Charge exists in discrete packets. Any charge q = ± ne, where n = 1, 2, 3, ...</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-bottom: 8px;"><strong>2. Additivity:</strong> Total charge of a system is the algebraic sum of all charges.<br><span style="margin-left: 20px; font-style: italic;">Q<sub>total</sub> = q<sub>1</sub> + q<sub>2</sub> + q<sub>3</sub> + ...</span></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748;"><strong>3. Conservation:</strong> Total charge in an isolated system remains constant. Charges cannot be created or destroyed, only transferred.</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #f7fafc; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #667eea;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. What is the nature of charge on a glass rod when rubbed with silk?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: The glass rod acquires a positive charge as electrons are transferred to the silk cloth.</p>
+      </div>
+      <div class="question-card" style="background: #f7fafc; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #667eea;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. How many electrons make up one coulomb of charge?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: n = 1C / (1.6 × 10⁻¹⁹ C) = 6.25 × 10¹⁸ electrons</p>
+      </div>
+      <div class="question-card" style="background: #f7fafc; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #667eea;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. Is charge quantized? Explain with an example.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Yes, charge is quantized. Any charge q = ne, where n is an integer. For example, charge cannot be 1.5e or 2.3e.</p>
+      </div>
+      <div class="question-card" style="background: #f7fafc; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #667eea;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. State the law of conservation of charge with an example.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: The total charge in an isolated system remains constant. Example: In pair production, a photon creates an electron (-e) and positron (+e), maintaining zero net charge.</p>
+      </div>
+     </div><!-- Topic 2: Coulomb's Law -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 0.2s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">2. Coulomb's Law</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Definition &amp; Derivation:</h3>
+       <div style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">⚡ Statement:</strong> The electrostatic force of attraction or repulsion between two stationary point charges is directly proportional to the product of the magnitude of charges and inversely proportional to the square of the distance between them.</p>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">📐 Mathematical Form:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">F ∝ q<sub>1</sub>q<sub>2</sub><br>
+           F ∝ 1/r²</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">Combining: F = k × (q<sub>1</sub>q<sub>2</sub>)/r²</p>
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-left: 20px;">where k = 1/(4πε<sub>0</sub>) = 9 × 10<sup>9</sup> N·m²/C²</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">�� Vector Form:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;"><span style="text-decoration: overline;">F</span><sub>12</sub> = k(q<sub>1</sub>q<sub>2</sub> / r<sup>2</sup>)r̂<sub>12</sub></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">where r̂<sub>12</sub> is unit vector from q<sub>1</sub> to q<sub>2</sub></p>
+        </div>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #d63031;">📊 Constants:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• Coulomb's constant: k = 9 × 10<sup>9</sup> N·m²/C²<br>
+           • Permittivity of free space: ε<sub>0</sub> = 8.85 × 10<sup>-12</sup> C²N<sup>-1</sup>m<sup>-2</sup><br>
+           • Relation: k = 1/(4πε<sub>0</sub>)</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #fffbeb; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #fdcb6e;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Two charges of +5μC and -3μC are separated by 10 cm. Calculate the force between them.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: F = 9×10⁹ × (5×10⁻⁶)(3×10⁻⁶)/(0.1)² = 13.5 N (attractive)</p>
+      </div>
+      <div class="question-card" style="background: #fffbeb; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #fdcb6e;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. State the SI unit of permittivity of free space (ε₀).</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: C²N⁻¹m⁻² or F/m (Farad per meter). Value: ε₀ = 8.85 × 10⁻¹² C²N⁻¹m⁻²</p>
+      </div>
+      <div class="question-card" style="background: #fffbeb; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #fdcb6e;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. How does the force between two charges change if the distance is doubled?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Force becomes 1/4th (one-fourth) of the original value, as F ∝ 1/r².</p>
+      </div>
+      <div class="question-card" style="background: #fffbeb; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #fdcb6e;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. Explain the principle of superposition for electric forces.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: The net force on a charge is the vector sum of forces due to individual charges: <span style="text-decoration: overline;">F</span><sub>net</sub> = <span style="text-decoration: overline;">F</span><sub>1</sub> + <span style="text-decoration: overline;">F</span><sub>2</sub> + <span style="text-decoration: overline;">F</span><sub>3</sub> + ...</p>
+      </div>
+     </div><!-- Topic 3: Electric Field -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 0.4s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">3. Electric Field</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Definition &amp; Derivation:</h3>
+       <div style="background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">⚡ Definition:</strong> The electric field at a point in space is defined as the force experienced per unit positive test charge placed at that point. It is the region around a charge where its electric influence can be detected.</p>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #6c5ce7;">📐 Mathematical Definition:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;"><span style="text-decoration: overline;">E</span> = <span style="text-decoration: overline;">F</span> / q<sub>0</sub></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 10px;">where q<sub>0</sub> is a small positive test charge</p>
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #6c5ce7;">For Point Charge Q:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">E = F / q<sub>0</sub> = (kQq<sub>0</sub> / r²) / q<sub>0</sub></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">E = kQ / r² = Q / (4πε<sub>0</sub>r²)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #6c5ce7;">📏 SI Unit:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• N/C (Newton per Coulomb)<br>
+           • V/m (Volt per meter) - both are equivalent</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #6c5ce7;">🎯 Direction &amp; Properties:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• Vector quantity with magnitude and direction<br>
+           • Direction: Away from positive charges, towards negative charges<br>
+           • Independent of test charge magnitude<br>
+           • Superposition: <span style="text-decoration: overline;">E</span><sub>net</sub> = <span style="text-decoration: overline;">E</span><sub>1</sub> + <span style="text-decoration: overline;">E</span><sub>2</sub> + <span style="text-decoration: overline;">E</span><sub>3</sub> + ...</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Define electric field intensity and give its SI unit.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Electric field intensity at a point is the force experienced per unit positive test charge placed at that point. SI unit: N/C or V/m.</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. Calculate the electric field at a distance of 1m from a charge of 1μC.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: E = 9×10⁹ × (1×10⁻⁶)/(1)² = 9000 N/C = 9 × 10³ N/C</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. Why is electric field a vector quantity?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Electric field has both magnitude and direction. The direction is the direction of force on a positive test charge.</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. What is the electric field at the center of a uniformly charged ring?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Zero. The electric fields due to all elements of the ring cancel out by symmetry at the center.</p>
+      </div>
+     </div><!-- Topic 4: Electric Field Lines -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 0.6s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">4. Electric Field Lines</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Key Concepts:</h3>
+       <div style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">📍 Definition:</strong> Electric field lines are imaginary lines showing the direction and strength of the electric field.</p>
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">🎯 Properties:</strong> (1) Originate from positive charges and terminate at negative charges. (2) Never intersect. (3) Density indicates field strength. (4) Tangent gives field direction.</p>
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">⚡ Uniform Field:</strong> Parallel, equally-spaced lines indicate uniform electric field (e.g., between parallel plates).</p>
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff;"><strong style="color: #ffeaa7;">🔄 Closed Loops:</strong> Electric field lines never form closed loops as electric field is conservative.</p>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #e3f2fd; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #0984e3;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Why do electric field lines never intersect?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: If they intersect, there would be two directions of electric field at that point, which is impossible as field has a unique direction at each point.</p>
+      </div>
+      <div class="question-card" style="background: #e3f2fd; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #0984e3;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. Draw the electric field lines for an electric dipole.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Lines originate from the positive charge, curve around, and terminate at the negative charge. Density is maximum near charges and minimum in between.</p>
+      </div>
+      <div class="question-card" style="background: #e3f2fd; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #0984e3;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. What does the density of field lines indicate?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: The density (closeness) of field lines is proportional to the strength of the electric field. More dense lines mean stronger field.</p>
+      </div>
+      <div class="question-card" style="background: #e3f2fd; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #0984e3;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. Can electric field lines form closed loops? Justify.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: No, electric field lines cannot form closed loops because electric field is conservative and work done in a closed path is zero.</p>
+      </div>
+     </div><!-- Topic 5: Electric Dipole -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 0.8s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">5. Electric Dipole</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Definition &amp; Derivations:</h3>
+       <div style="background: linear-gradient(135deg, #fab1a0 0%, #e17055 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">⚡ Definition:</strong> An electric dipole consists of two equal and opposite charges (+q and -q) separated by a small distance 2a. It is a fundamental arrangement that appears in many molecules.</p>
+        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">📐 Dipole Moment:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;"><span style="text-decoration: overline;">p</span> = q × 2<span style="text-decoration: overline;">a</span></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;">Magnitude: p = q × 2a<br>
+           Direction: From -q to +q (negative to positive)<br>
+           SI Unit: C·m (coulomb-meter)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">🎯 Electric Field on Axial Line:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;">At distance r from center (where r &gt;&gt; a):</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">E<sub>axial</sub> = 2kp/r³ = 2p/(4πε<sub>0</sub>r³)</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">Direction: Along the dipole axis</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">🎯 Electric Field on Equatorial Line:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;">At distance r from center (where r &gt;&gt; a):</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">E<sub>equatorial</sub> = kp/r³ = p/(4πε<sub>0</sub>r³)</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">Direction: Opposite to dipole moment (from +q to -q)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #d63031;">🔄 Torque on Dipole in Uniform Field:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;"><span style="text-decoration: overline;">τ</span> = <span style="text-decoration: overline;">p</span> × <span style="text-decoration: overline;">E</span></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">Magnitude: τ = pE sinθ</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">Maximum when θ = 90°: τ<sub>max</sub> = pE<br>
+           Zero when θ = 0° or 180° (stable/unstable equilibrium)</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #fff5f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e17055;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Define electric dipole moment. What is its SI unit?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Electric dipole moment is the product of charge magnitude and separation distance, directed from -q to +q. SI unit: C·m (coulomb-meter).</p>
+      </div>
+      <div class="question-card" style="background: #fff5f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e17055;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. Calculate the electric field at axial point of dipole (r &gt;&gt; a).</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: E_axial = 2kp/r³, where p is dipole moment and r is distance from center. Direction: along dipole axis.</p>
+      </div>
+      <div class="question-card" style="background: #fff5f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e17055;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. When is the torque on a dipole in uniform field maximum?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Torque is maximum when θ = 90° (dipole perpendicular to field). τ_max = pE.</p>
+      </div>
+      <div class="question-card" style="background: #fff5f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e17055;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. Compare electric field on axial and equatorial lines of dipole.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: E_axial = 2kp/r³ while E_equatorial = kp/r³. Thus, E_axial = 2 × E_equatorial. Both vary as 1/r³.</p>
+      </div>
+     </div><!-- Topic 6: Electric Flux -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 1s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">6. Electric Flux</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Definition &amp; Mathematical Form:</h3>
+       <div style="background: linear-gradient(135deg, #55efc4 0%, #00b894 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #00695c;">⚡ Definition:</strong> Electric flux through a surface is a measure of the total number of electric field lines passing through that surface. It represents the strength of the electric field penetrating through the surface.</p>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #00695c;">📐 Mathematical Expression:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 10px;">For uniform field and flat surface:</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">Φ = <span style="text-decoration: overline;">E</span> · <span style="text-decoration: overline;">A</span> = EA cosθ</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 10px;">where θ is angle between <span style="text-decoration: overline;">E</span> and area vector <span style="text-decoration: overline;">A</span></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 10px;">For non-uniform field or curved surface:</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">Φ = ∫<span style="text-decoration: overline;">E</span> · d<span style="text-decoration: overline;">A</span></p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #00695c;">📏 SI Unit:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• N·m²/C (Newton-meter² per Coulomb)<br>
+           • V·m (Volt-meter) - equivalent unit</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 10px;"><strong style="color: #00695c;">🎯 Important Cases:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• θ = 0° (E⃗ ⊥ surface): Φ<sub>max</sub> = EA (maximum flux)<br>
+           • θ = 90° (E⃗ ∥ surface): Φ = 0 (no flux)<br>
+           • Scalar quantity (dot product result)<br>
+           • Can be positive, negative, or zero</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #e8f8f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #00b894;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Define electric flux. Write its SI unit.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Electric flux through a surface is the dot product of electric field and area vector. SI unit: N·m²/C or V·m.</p>
+      </div>
+      <div class="question-card" style="background: #e8f8f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #00b894;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. A uniform field E exists. Find flux through a surface of area A at angle θ.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Φ = EA cosθ, where θ is the angle between E⃗ and normal to surface.</p>
+      </div>
+      <div class="question-card" style="background: #e8f8f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #00b894;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. When is electric flux through a surface zero?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Flux is zero when (1) E = 0, (2) A = 0, or (3) θ = 90° (field parallel to surface).</p>
+      </div>
+      <div class="question-card" style="background: #e8f8f5; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #00b894;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. Is electric flux a scalar or vector quantity?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Electric flux is a scalar quantity as it is the dot product of two vectors (E⃗ and A⃗).</p>
+      </div>
+     </div><!-- Topic 7: Gauss's Law -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 1.2s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">7. Gauss's Law</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Statement, Proof &amp; Applications:</h3>
+       <div style="background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <p style="font-size: 18px; line-height: 1.8; color: #ffffff; margin-bottom: 12px;"><strong style="color: #ffeaa7;">⚡ Statement:</strong> The total electric flux through any closed surface is equal to 1/ε₀ times the net charge enclosed by that surface. This is one of the four fundamental Maxwell's equations.</p>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #e84393;">📐 Mathematical Form:</strong></p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">∮<span style="text-decoration: overline;">E</span> · d<span style="text-decoration: overline;">A</span> = q<sub>enclosed</sub> / ε<sub>0</sub></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 10px;">Or equivalently:</p>
+         <p style="font-size: 20px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 8px; font-weight: 600;">∮<span style="text-decoration: overline;">E</span> · d<span style="text-decoration: overline;">A</span> = (1/ε<sub>0</sub>)Σq<sub>i</sub></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">where ε<sub>0</sub> = 8.85 × 10<sup>-12</sup> C²N<sup>-1</sup>m<sup>-2</sup></p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #e84393;">🔍 Key Points:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">• Flux depends ONLY on enclosed charge<br>
+           • Position of charge inside surface doesn't matter<br>
+           • Charges outside the surface contribute zero net flux<br>
+           • Valid for any closed surface (Gaussian surface)<br>
+           • Useful when symmetry exists (spherical, cylindrical, planar)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #e84393;">🎯 Applications:</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px;">1. Field due to infinite plane sheet: E = σ/(2ε<sub>0</sub>)<br>
+           2. Field due to uniformly charged sphere<br>
+           3. Field due to spherical shell<br>
+           4. Field due to infinite line charge: E = λ/(2πε<sub>0</sub>r)<br>
+           5. Field between parallel plates</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #fef3f7; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e84393;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. State Gauss's law in electrostatics.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Total electric flux through a closed surface equals q/ε₀, where q is the net charge enclosed. Mathematically: ∮<span style="text-decoration: overline;">E</span> · d<span style="text-decoration: overline;">A</span> = q/ε₀.</p>
+      </div>
+      <div class="question-card" style="background: #fef3f7; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e84393;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. Use Gauss's law to find field due to infinite plane sheet of charge σ.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Using Gaussian pillbox: E = σ/(2ε₀). Field is uniform and perpendicular to the sheet.</p>
+      </div>
+      <div class="question-card" style="background: #fef3f7; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e84393;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. What is the electric field inside a uniformly charged spherical shell?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Zero. By Gauss's law, enclosed charge is zero, hence E = 0 everywhere inside the shell.</p>
+      </div>
+      <div class="question-card" style="background: #fef3f7; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #e84393;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. A charge q is placed at the center of a cube. Find flux through one face.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Total flux = q/ε₀. By symmetry, flux through each of 6 faces = q/(6ε₀).</p>
+      </div>
+     </div><!-- Topic 8: Applications of Gauss's Law -->
+     <div class="topic-card slide-in" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation-delay: 1.4s;">
+      <h2 style="font-size: 32px; color: #667eea; font-weight: 700; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">8. Applications of Gauss's Law</h2>
+      <div style="margin-bottom: 25px;">
+       <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Detailed Derivations &amp; Applications:</h3>
+       <div style="background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #6c5ce7;">🔵 1. Uniformly Charged Solid Sphere (Total charge Q, radius R):</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>Outside (r &gt; R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 10px; font-weight: 600;">E = kQ/r² = Q/(4πε<sub>0</sub>r²)</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>On Surface (r = R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 10px; font-weight: 600;">E = kQ/R² = Q/(4πε<sub>0</sub>R²)</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>Inside (r &lt; R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 8px; font-weight: 600;">E = kQr/R³ = Qr/(4πε<sub>0</sub>R³)</p>
+         <p style="font-size: 16px; line-height: 1.8; color: #2d3748; margin-left: 40px; font-style: italic;">(Field increases linearly from center, E ∝ r)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #6c5ce7;">⚪ 2. Uniformly Charged Spherical Shell (charge Q, radius R):</strong></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>Outside (r &gt; R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 10px; font-weight: 600;">E = kQ/r² = Q/(4πε<sub>0</sub>r²)</p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>On Surface (r = R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 10px; font-weight: 600;">E = kQ/R² = Q/(4πε<sub>0</sub>R²) = σ/ε<sub>0</sub></p>
+         <p style="font-size: 17px; line-height: 1.8; color: #2d3748; margin-left: 20px; margin-bottom: 8px;"><strong>Inside (r &lt; R):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 40px; margin-bottom: 8px; font-weight: 600;">E = 0</p>
+         <p style="font-size: 16px; line-height: 1.8; color: #2d3748; margin-left: 40px; font-style: italic;">(No enclosed charge inside shell)</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #6c5ce7;">📄 3. Infinite Plane Sheet (surface charge density σ):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">E = σ/(2ε<sub>0</sub>)</p>
+         <p style="font-size: 16px; line-height: 1.8; color: #2d3748; margin-left: 20px; font-style: italic;">• Independent of distance from sheet<br>
+           • Uniform field perpendicular to sheet<br>
+           • Same on both sides</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;">
+         <p style="font-size: 18px; line-height: 1.8; color: #2d3748; margin-bottom: 12px;"><strong style="color: #6c5ce7;">📏 4. Infinite Line Charge (linear charge density λ):</strong></p>
+         <p style="font-size: 19px; line-height: 2; color: #000; margin-left: 20px; margin-bottom: 10px; font-weight: 600;">E = λ/(2πε<sub>0</sub>r) = 2kλ/r</p>
+         <p style="font-size: 16px; line-height: 1.8; color: #2d3748; margin-left: 20px; font-style: italic;">• Field varies as 1/r<br>
+           • Radially outward from line<br>
+           • Where r is perpendicular distance from line</p>
+        </div>
+       </div>
+      </div>
+      <h3 style="font-size: 24px; color: #764ba2; font-weight: 600; margin-bottom: 15px;">Practice Questions:</h3>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q1. Find electric field at distance r from infinitely long charged wire (λ charge/length).</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Using cylindrical Gaussian surface: E = λ/(2πε₀r). Field decreases as 1/r.</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q2. Compare field inside and outside a uniformly charged spherical shell.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Inside: E = 0 (no enclosed charge). Outside: E = kQ/r² (behaves as point charge at center).</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q3. Two parallel infinite sheets have surface charge densities +σ and -σ. Find field between them.</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Fields add up between plates: E = σ/ε₀. Outside the plates, fields cancel: E = 0.</p>
+      </div>
+      <div class="question-card" style="background: #f3f0ff; padding: 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #6c5ce7;">
+       <p style="font-size: 17px; color: #2d3748; font-weight: 600;">Q4. Where is electric field maximum for a uniformly charged solid sphere?</p>
+       <p style="font-size: 16px; color: #4a5568; margin-top: 8px; font-style: italic;">Answer: Maximum at the surface (r = R): E_max = kQ/R². Inside it decreases linearly, outside it decreases as 1/r².</p>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <div style="background: rgba(0,0,0,0.2); padding: 30px; text-align: center; position: relative; z-index: 1;">
+     <p style="color: #ffffff; font-size: 18px; margin-bottom: 10px;">�� Study well and practice regularly for CBSE Board Exams!</p>
+     <p style="color: #ffd700; font-size: 16px;">💡 Remember: Understanding concepts is more important than memorization</p>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "ELECTRIC CHARGES AND FIELDS",
+            teacher_name: "BY ASHISH SIR",
+            background_color: "#667eea",
+            secondary_color: "#764ba2",
+            text_color: "#ffffff",
+            card_background: "#ffffff",
+            accent_color: "#ffd700"
+        };
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('main-title');
+            const teacherName = document.getElementById('teacher-name');
+            const mainWrapper = document.getElementById('main-wrapper');
+            
+            if (mainTitle) {
+                mainTitle.textContent = config.main_title || defaultConfig.main_title;
+                mainTitle.style.color = config.text_color || defaultConfig.text_color;
+            }
+            
+            if (teacherName) {
+                teacherName.textContent = config.teacher_name || defaultConfig.teacher_name;
+                teacherName.style.color = config.accent_color || defaultConfig.accent_color;
+            }
+            
+            if (mainWrapper) {
+                const bgColor1 = config.background_color || defaultConfig.background_color;
+                const bgColor2 = config.secondary_color || defaultConfig.secondary_color;
+                mainWrapper.querySelector('div').style.background = `linear-gradient(135deg, ${bgColor1} 0%, ${bgColor2} 100%)`;
+            }
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["teacher_name", config.teacher_name || defaultConfig.teacher_name]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b7c0ddb44ee45af',t:'MTc2NzM3NTc1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
